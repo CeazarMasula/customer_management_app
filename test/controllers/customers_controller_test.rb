@@ -3,10 +3,10 @@ require "test_helper"
 class CustomersControllerTest < ActionDispatch::IntegrationTest
   setup do
     @customer = Customer.create!(
-      first_name: "John",
-      last_name: "Doe",
-      dob: "1990-01-01",
-      phone: "09171234567"
+      first_name: Faker::Name.first_name,
+      last_name:  Faker::Name.last_name,
+      dob:        Faker::Date.birthday(min_age: 18, max_age: 60),
+      phone:      Faker::PhoneNumber.cell_phone_in_e164
     )
   end
 
@@ -26,10 +26,10 @@ class CustomersControllerTest < ActionDispatch::IntegrationTest
     assert_difference("Customer.count", 1) do
       post customers_url, params: {
         customer: {
-          first_name: "Jane",
-          last_name: "Smith",
-          dob: "1992-05-05",
-          phone: "09998887777"
+          first_name: Faker::Name.first_name,
+          last_name:  Faker::Name.last_name,
+          dob:        Faker::Date.birthday(min_age: 18, max_age: 60),
+          phone:      Faker::PhoneNumber.cell_phone_in_e164
         }
       }
     end
